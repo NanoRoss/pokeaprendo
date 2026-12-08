@@ -90,11 +90,12 @@
         tray.appendChild(piece);
       });
 
-      const intro = firstRound ? 'Arrastrá las sílabas. ' + word.say : word.say;
+      const intro = firstRound ? ['Arrastrá las sílabas.', word.say] : word.say;
       firstRound = false;
       PAUi.say(intro);
       function help() {
-        PAUi.say(misses >= 2 ? word.syllables.join(', ') : word.say);
+        if (misses >= 2) PAUi.say(['Escuchá.'].concat(word.syllables.map((part) => part.toLowerCase())));
+        else PAUi.say(word.say);
       }
       PAUi.setHelp(help);
       picBtn.onclick = help;
@@ -166,7 +167,7 @@
         void row.offsetWidth;
         row.classList.add('is-shake');
         const speech = misses >= 2
-          ? 'Escuchá. ' + word.syllables.join(', ')
+          ? ['Escuchá.'].concat(word.syllables.map((part) => part.toLowerCase()))
           : PAUi.oops();
         PAUi.fail(speech);
         window.setTimeout(() => {

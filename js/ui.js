@@ -2,7 +2,7 @@
 (function () {
   const PRAISE = ['¡Muy bien!', '¡Genial!', '¡Bárbaro!', '¡Eso!', '¡Qué bien!', '¡Sos un crack!'];
   const OOPS = ['Casi. Probá otra vez.', 'Uy, no era. Dale de nuevo.', 'Tranqui, intentá otra vez.', 'No pasa nada. Otra vez.'];
-  const NUM = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
+  const NUM = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte'];
   const COLORS = ['#ffcb05', '#8ecdff', '#ff9eb5', '#9ae6b4', '#e0b0ff', '#ffd0a1'];
 
   let helpFn = null;
@@ -30,10 +30,12 @@
     return node;
   }
 
-  function say(text) {
+  function say(input) {
+    const parts = Array.isArray(input) ? input : [input];
     const live = document.getElementById('live');
-    if (live) live.textContent = text || '';
-    if (text) PokeSpeech.speak(text);
+    const text = parts.map((part) => (typeof part === 'string' ? part : '')).filter(Boolean).join(' ');
+    if (live) live.textContent = text;
+    if (parts.some((part) => part)) PokeSpeech.speakParts(parts);
   }
 
   function fail(speech) {

@@ -83,7 +83,7 @@
       PAUi.setHelp(help);
       if (firstRound) {
         firstRound = false;
-        PAUi.say(level <= 1 ? 'Leé y tocá el dibujo. ' + word.say : 'Leé y tocá el dibujo.');
+        PAUi.say(level <= 1 ? ['Leé y tocá el dibujo.', word.say] : 'Leé y tocá el dibujo.');
       } else if (level <= 1) {
         PAUi.say(word.say);
       }
@@ -118,7 +118,7 @@
         if (misses >= 2) {
           const good = grid.querySelector('[data-id="' + word.id + '"]');
           if (good) good.classList.add('is-hint');
-          PAUi.fail('Es esta. ' + word.say);
+          PAUi.fail(['Es esta.', word.say]);
         } else {
           PAUi.fail(PAUi.oops());
         }

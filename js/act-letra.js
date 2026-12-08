@@ -79,8 +79,8 @@
         return word.say;
       }
       function help() {
-        const ask = level >= 3 ? '¿Con qué sílaba empieza? ' : '¿Con qué letra empieza? ';
-        PAUi.say(ask + spoken());
+        const ask = level >= 3 ? '¿Con qué sílaba empieza?' : '¿Con qué letra empieza?';
+        PAUi.say([ask, spoken()]);
       }
       picBtn.onclick = help;
       PAUi.setHelp(help);
@@ -94,8 +94,8 @@
       async function solve() {
         busy = true;
         const detail = level >= 3
-          ? 'Empieza con ' + built.answer.toLowerCase()
-          : 'Es la ' + built.answer.toLowerCase();
+          ? ['Empieza con', built.answer.toLowerCase()]
+          : ['Es la', built.answer.toLowerCase()];
         const result = await PARewards.grant({
           activity: 'letra',
           level: level,
@@ -124,9 +124,9 @@
         if (misses >= 2) {
           const good = choices.querySelector('[data-choice="' + built.answer + '"]');
           if (good) good.classList.add('is-hint');
-          PAUi.fail('Mirá la que brilla. ' + spoken());
+          PAUi.fail(['Mirá la que brilla.', spoken()]);
         } else {
-          PAUi.fail('Casi. Escuchá otra vez. ' + spoken());
+          PAUi.fail(['Casi. Escuchá otra vez.', spoken()]);
         }
       }
     }

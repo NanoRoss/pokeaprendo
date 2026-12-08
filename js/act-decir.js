@@ -84,12 +84,12 @@
       mic.classList.remove('is-on');
 
       function help() {
-        PAUi.say('Decí ' + word.say);
+        PAUi.say(['Decí', word.say]);
       }
       PAUi.setHelp(help);
       if (firstRound) {
         firstRound = false;
-        PAUi.say('Decí esta palabra. ' + word.say);
+        PAUi.say(['Decí esta palabra.', word.say]);
       } else {
         PAUi.say(word.say);
       }
@@ -108,7 +108,7 @@
           level: level,
           firstTry: firstTry,
           anchor: mic,
-          detail: 'Dijiste ' + word.say,
+            detail: ['Dijiste', word.say],
         });
         if (!alive || token !== roundToken) return;
         await PAUi.finish(session, result, () => {
@@ -149,7 +149,7 @@
           else {
             firstTry = false;
             setListening(false);
-            PAUi.fail('Casi. Decí ' + word.say);
+            PAUi.fail(['Casi. Decí otra vez.', word.say]);
           }
         };
         rec.onerror = (event) => {

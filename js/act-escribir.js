@@ -120,7 +120,7 @@
       }
       picBtn.onclick = help;
       PAUi.setHelp(help);
-      const intro = firstRound ? 'Escuchá y escribí. ' + word.say : word.say;
+      const intro = firstRound ? ['Escuchá y escribí.', word.say] : word.say;
       firstRound = false;
       PAUi.say(intro);
 
@@ -128,9 +128,7 @@
         const nextLetter = letters[cursor];
         const key = keys.querySelector('[data-key="' + nextLetter + '"]');
         if (key) key.classList.add('is-hint');
-        window.setTimeout(() => {
-          if (alive && token === roundToken) PokeSpeech.playLetter(nextLetter);
-        }, 700);
+        PokeSpeech.playLetter(nextLetter);
       }
 
       async function solve() {
@@ -162,9 +160,9 @@
         slots.classList.remove('is-shake');
         void slots.offsetWidth;
         slots.classList.add('is-shake');
-        PokeSpeech.playLetter(ch);
         PAStore_break();
         if (misses >= 2) hint();
+        else PokeSpeech.playLetter(ch);
       }
 
       function PAStore_break() {

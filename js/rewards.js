@@ -54,12 +54,8 @@
         window.setTimeout(() => wrap.classList.add('is-shake'), 30);
         window.setTimeout(() => {
           wrap.classList.add('is-open');
-          PASfx.fanfare();
           PAUi.confetti();
         }, 1100);
-        window.setTimeout(() => {
-          PokeSpeech.playPokemon(mon.id, mon.name);
-        }, 1650);
       });
       PASfx.wobble();
       const why = await closed;
@@ -72,15 +68,18 @@
   async function grant(options) {
     const opts = options || {};
     const result = PAStore.success(opts.activity, opts.level, !!opts.firstTry);
-    PASfx.success();
+    if (result.caught) PASfx.fanfare();
+    else PASfx.success();
     if (result.bonus) PASfx.bonus();
     PAUi.confetti();
     if (opts.anchor) PAUi.flyBalls(opts.anchor, result.gained);
     const parts = [opts.praise || PAUi.praise()];
     if (result.bonus) parts.push('¡Racha! Una pokébola más.');
     if (result.unlockedNew) parts.push('Se abrió un nivel nuevo.');
-    if (opts.detail) parts.push(opts.detail);
-    PAUi.say(parts.join(' '));
+    if (Array.isArray(opts.detail)) parts.push.apply(parts, opts.detail);
+    else if (opts.detail) parts.push(opts.detail);
+    if (result.caught) parts.push('¡Atrapaste a!', { pokemonId: result.caught });
+    PAUi.say(parts);
     if (result.caught) {
       await wait(650);
       await showReveal(result.caught);

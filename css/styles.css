@@ -848,6 +848,46 @@ body.is-speaking .lens { animation: lens-talk 0.55s ease-in-out infinite; }
   to { box-shadow: inset 0 -68px 0 rgba(255, 255, 255, 0.28), 0 5px 0 #7a1020; }
 }
 
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  background:
+    radial-gradient(900px 320px at 50% -10%, rgba(255, 255, 255, 0.35), transparent 46%),
+    linear-gradient(180deg, #ff4b63 0%, #dc0a2d 42%, #9d0b20 100%);
+}
+.gate[hidden] { display: none !important; }
+.gate-title {
+  margin: 0;
+  font-family: "Lilita One", Fredoka, sans-serif;
+  font-size: clamp(2.4rem, 9vw, 4.4rem);
+  color: var(--yellow);
+  -webkit-text-stroke: clamp(3px, 0.6vw, 7px) #2d6cc0;
+  paint-order: stroke fill;
+  text-shadow: 0.05em 0.06em 0 #1a4d8c;
+}
+.gate-btn {
+  min-width: min(100%, 440px);
+  min-height: 92px;
+  padding: 14px 22px;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#ffe56a, var(--yellow));
+  color: var(--ink);
+  border: 5px solid #172033;
+  box-shadow: 0 8px 0 #a37b00;
+  font-family: "Lilita One", Fredoka, sans-serif;
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+}
+.gate .pball { width: 120px; height: 120px; box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25); }
+
 #modal[hidden] { display: none !important; }
 #modal {
   position: fixed;

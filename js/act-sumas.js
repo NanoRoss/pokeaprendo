@@ -149,13 +149,15 @@
 
       async function countAloud() {
         const imgs = eq.querySelectorAll('.sum-mon');
+        const spoken = ['Contemos juntos.'];
+        for (let n = 1; n <= imgs.length; n += 1) spoken.push(PAUi.countWord(n));
+        PAUi.say(spoken);
         let n = 0;
         for (let i = 0; i < imgs.length; i += 1) {
           if (!alive || token !== roundToken) return;
           n += 1;
           imgs[i].classList.add('is-count');
-          PAUi.say(PAUi.countWord(n));
-          await wait(700);
+          await wait(650);
           imgs[i].classList.remove('is-count');
         }
       }
@@ -176,7 +178,7 @@
             level: level,
             firstTry: firstTry,
             anchor: answer,
-            detail: 'Son ' + PAUi.countWord(item.answer),
+            detail: ['Son', PAUi.countWord(item.answer)],
           });
           if (!alive || token !== roundToken) return;
           await PAUi.finish(session, result, () => {
@@ -192,7 +194,8 @@
         typed = '';
         paint();
         if (misses >= 2) {
-          PAUi.fail('Contemos juntos.');
+          window.PAStore.breakStreak();
+          window.PASfx.gentle();
           busy = true;
           await countAloud();
           busy = false;

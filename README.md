@@ -53,7 +53,9 @@ Para un adulto: **mantené apretada la luz azul** de arriba unos dos segundos. S
 
 ## Sonido
 
-Las sílabas y las palabras las dice la voz en español del aparato (mejor si hay una voz es-AR, es-MX o es-ES). Las letras y los nombres de los Pokémon son archivos ya grabados. En el iPad, si la llave de silencio del costado está puesta, la página no suena.
+Al abrirla hay que tocar **TOCÁ PARA EMPEZAR**. Ese toque prende el audio: en el iPad, Safari no deja sonar nada antes.
+
+Las consignas, las sílabas, las palabras, los números y los festejos son archivos ya grabados, en español de Argentina. Las letras y los nombres de los Pokémon también. Si faltara un archivo, recién ahí se usa la voz del aparato. Con la llave de silencio del costado, el iPad no deja sonar a la página.
 
 ## De dónde salen las cosas
 

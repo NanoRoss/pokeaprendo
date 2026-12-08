@@ -21,7 +21,6 @@
   const view = document.getElementById('view');
   let currentUnmount = null;
   let onProgress = null;
-  let greeted = false;
   let lensTimer = null;
 
   function teardown() {
@@ -53,10 +52,11 @@
       PAUi.say('Diez pokébolas. ¡Un Pokémon!');
       return;
     }
+    const have = n === 1 ? 'Una' : PAUi.countWord(n);
     const left = 10 - n;
     const falta = left === 1 ? 'Te falta una' : 'Te faltan ' + PAUi.countWord(left);
-    const have = n === 1 ? 'Una' : PAUi.countWord(n);
-    PAUi.say(have + ' de diez pokébolas. ' + falta + ' para un Pokémon.');
+    const capital = have.charAt(0).toUpperCase() + have.slice(1);
+    PAUi.say(capital + ' de diez pokébolas. ' + falta + ' para un Pokémon.');
   }
 
   function goHome() {
@@ -130,10 +130,6 @@
     grid.appendChild(dex);
     home.appendChild(grid);
     view.appendChild(home);
-    if (!greeted) {
-      greeted = true;
-      PAUi.say('Hola. Elegí un juego.');
-    }
   }
 
   function uniqueOwned() {
@@ -185,7 +181,9 @@
       });
       page.appendChild(grid);
       const total = owned.length;
-      PAUi.say(total === 1 ? 'Tenés un Pokémon.' : 'Tenés ' + total + ' Pokémon.');
+      if (total === 1) PAUi.say('Tenés un Pokémon.');
+      else if (total <= 20) PAUi.say(['Tenés', PAUi.countWord(total), 'Pokémon']);
+      else PAUi.say('Mirá tus Pokémon.');
     }
     view.appendChild(page);
   }
@@ -313,7 +311,6 @@
           timer = null;
           PAStore.reset();
           done('reset');
-          greeted = false;
           if (location.hash && location.hash !== '#/') location.hash = '#/';
           else renderHome();
         }, 1600);
@@ -363,6 +360,29 @@
     document.getElementById('logo').addEventListener('click', goHome);
   }
 
+  function armGate() {
+    const gate = document.getElementById('gate');
+    if (!gate) return;
+    let started = false;
+    gate.addEventListener('pointerup', (event) => {
+      if (started || (event.button && event.button !== 0)) return;
+      started = true;
+      PASfx.unlock();
+      PokeSpeech.unlock();
+      gate.hidden = true;
+      const pending = PAStore.state.pendingReveal;
+      const waiting = PokeSpeech.takeQueued();
+      if (pending) {
+        PokeSpeech.speakParts(['¡Atrapaste a!', { pokemonId: pending }]);
+        PARewards.showReveal(pending);
+      } else if (waiting) {
+        PokeSpeech.speakParts(waiting);
+      } else {
+        PokeSpeech.speakParts(['Hola. Elegí un juego.']);
+      }
+    });
+  }
+
   function boot() {
     if (!window.PADex || !window.PAStore || !window.PAWords) {
       view.textContent = 'NO SE PUDO ABRIR';
@@ -371,10 +391,14 @@
     PAStore.load();
     PokeSpeech.init();
     PASfx.init();
+    armGate();
     bindLens();
     document.getElementById('counter').addEventListener('click', speakBalls);
     document.getElementById('replay').addEventListener('click', () => PokeSpeech.repeat());
-    document.addEventListener('pointerdown', PASfx.unlock, { capture: true });
+    document.addEventListener('pointerdown', () => {
+      PASfx.unlock();
+      PokeSpeech.unlock();
+    }, { capture: true });
     PAStore.on(() => {
       paintCounter();
       if (onProgress) onProgress();
@@ -382,7 +406,6 @@
     paintCounter();
     window.addEventListener('hashchange', onHash);
     route();
-    PARewards.bootReveal();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -83,8 +83,12 @@
     playFile('audio/sfx/super.mp3');
   }
 
+  function init() {
+    fx = document.getElementById('fx');
+  }
+
   window.PASfx = {
-    init: unlock,
+    init: init,
     unlock: unlock,
     success: success,
     gentle: gentle,
