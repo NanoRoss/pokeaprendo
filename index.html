@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#DC0A2D">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="POKEAPRENDO">
+  <meta name="description" content="Juegos para que Bauti lea, escriba y sume. En imprenta mayúscula, con Pokémon.">
+  <title>POKEAPRENDO</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css?v=2">
+</head>
+<body>
+  <audio id="voice" playsinline webkit-playsinline preload="none"></audio>
+  <audio id="fx" playsinline webkit-playsinline preload="none"></audio>
+  <div class="dex">
+    <header class="dex-top">
+      <button type="button" class="lens" id="lens" aria-label="INICIO">
+        <span class="lens-glare"></span>
+      </button>
+      <div class="top-mid">
+        <div class="lights" aria-hidden="true">
+          <span class="mini-light red"></span>
+          <span class="mini-light yellow"></span>
+          <span class="mini-light green"></span>
+        </div>
+        <button type="button" class="logo" id="logo">POKEAPRENDO</button>
+      </div>
+      <button type="button" class="counter" id="counter" aria-label="0 DE 10 POKÉBOLAS">
+        <span class="mini-ball" aria-hidden="true"></span>
+        <span class="counter-num" id="ball-num">0/10</span>
+        <span class="counter-track" aria-hidden="true"><span class="counter-fill" id="ball-fill"></span></span>
+        <span class="streak" id="streak" hidden>0</span>
+      </button>
+    </header>
+    <div class="hinge" aria-hidden="true"></div>
+    <main class="screen">
+      <div class="screen-body" id="view"></div>
+    </main>
+    <footer class="dex-bottom">
+      <div class="grille" aria-hidden="true"></div>
+      <button type="button" class="replay" id="replay" aria-label="REPETIR">
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="currentColor" d="M7 18h8l11-9v30L15 30H7z"/>
+          <path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" d="M32 16.5c4 3 4 12 0 15M37.5 11c6.5 5 6.5 21 0 26"/>
+        </svg>
+      </button>
+    </footer>
+  </div>
+  <div id="modal" hidden></div>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (reg) { reg.unregister(); });
+      });
+    }
+  </script>
+  <script src="data/pokedex.js?v=2"></script>
+  <script src="data/words.js?v=2"></script>
+  <script src="js/dex.js?v=2"></script>
+  <script src="js/speech.js?v=2"></script>
+  <script src="js/sfx.js?v=2"></script>
+  <script src="js/store.js?v=2"></script>
+  <script src="js/ui.js?v=2"></script>
+  <script src="js/rewards.js?v=2"></script>
+  <script src="js/act-palabras.js?v=2"></script>
+  <script src="js/act-sumas.js?v=2"></script>
+  <script src="js/act-escribir.js?v=2"></script>
+  <script src="js/act-letra.js?v=2"></script>
+  <script src="js/act-leer.js?v=2"></script>
+  <script src="js/act-decir.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
