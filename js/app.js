@@ -394,7 +394,6 @@
     armGate();
     bindLens();
     document.getElementById('counter').addEventListener('click', speakBalls);
-    document.getElementById('replay').addEventListener('click', () => PokeSpeech.repeat());
     document.addEventListener('pointerdown', () => {
       PASfx.unlock();
       PokeSpeech.unlock();

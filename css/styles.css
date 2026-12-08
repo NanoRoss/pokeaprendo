@@ -278,7 +278,7 @@ body.is-speaking .lens { animation: lens-talk 0.55s ease-in-out infinite; }
 .screen {
   flex: 1 1 auto;
   min-height: 0;
-  margin: 0 12px 10px;
+  margin: 0 12px 14px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -301,37 +301,6 @@ body.is-speaking .lens { animation: lens-talk 0.55s ease-in-out infinite; }
   flex-direction: column;
 }
 
-.dex-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 4px 16px 12px;
-}
-
-.grille {
-  width: min(150px, 38vw);
-  height: 42px;
-  border-radius: 12px;
-  background:
-    radial-gradient(circle, #4a0c16 2.1px, transparent 2.4px) 0 0 / 11px 11px,
-    linear-gradient(180deg, #b01430, #6e0c1c);
-  box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.35), 0 0 0 3px #3a0810;
-}
-
-.replay {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--ink);
-  background: radial-gradient(circle at 35% 30%, #fff1a8, var(--yellow) 46%, #e2a400);
-  box-shadow: 0 5px 0 #a36f00, inset 0 0 0 3px rgba(255, 255, 255, 0.45);
-}
-.replay .ico { width: 34px; height: 34px; }
-.replay:active { transform: translateY(3px); box-shadow: 0 2px 0 #a36f00; }
-
 .home, .collection, .activity {
   flex: 1 0 auto;
   display: flex;
@@ -353,7 +322,7 @@ body.is-speaking .lens { animation: lens-talk 0.55s ease-in-out infinite; }
 
 .game-card {
   position: relative;
-  min-height: 132px;
+  min-height: clamp(108px, 18vh, 176px);
   border-radius: 22px;
   border: 4px solid #172033;
   box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
@@ -1135,13 +1104,14 @@ body.is-speaking .lens { animation: lens-talk 0.55s ease-in-out infinite; }
   .sum-mon { width: 78px; height: 78px; }
 }
 
-@media (max-height: 760px) {
-  .dex-bottom { padding-bottom: 8px; }
-  .replay { width: 54px; height: 54px; }
-  .grille { height: 34px; }
-  .lens { width: 56px; height: 56px; }
-  .game-card { min-height: 108px; }
-  .prompt-pic { width: 120px; height: 120px; font-size: 64px; }
+@media (max-height: 700px) {
+  .lens { width: 52px; height: 52px; }
+  .dex-top { padding-top: 6px; }
+  .screen { margin-bottom: 10px; }
+  .game-card { min-height: 96px; }
+  .card-dex { min-height: 84px; }
+  .prompt-pic { width: 104px; height: 104px; font-size: 56px; }
+  .hinge { margin-bottom: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

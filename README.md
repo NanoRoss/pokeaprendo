@@ -43,7 +43,7 @@ Con **10 pokébolas** se abre una pokébola y aparece un Pokémon que todavía n
 
 Cada nivel se abre con **5 ejercicios** bien hechos en el nivel anterior. A los 5 de una sesión, pregunta si seguimos o volvemos al inicio.
 
-El logo o la luz azul (un toque corto) vuelven al inicio. El botón amarillo de abajo repite lo último que se escuchó.
+El logo o la luz azul (un toque corto) vuelven al inicio. En cada juego, el parlante de la actividad vuelve a decir la consigna o la palabra.
 
 ## Cómo borrar el progreso
 
