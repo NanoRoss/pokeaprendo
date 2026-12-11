@@ -32,7 +32,7 @@ Conviene arrancar por M, P, L, S y T porque suenan siempre igual, arman palabras
 - **Todo se escucha.** La consigna, la sílaba al tocarla, la palabra al armarla y el nombre del Pokémon. En la pantalla, imprenta mayúscula e íconos, por si la voz no alcanza.
 - **Sílabas, no letras sueltas al principio.** Armar palabras empieza con MA, ME, MI… y con MAMÁ = MA + MA. Después vienen palabras de tres sílabas y, más tarde, N, B, D, C, R, CH, Ñ y LL.
 - **Arrastrar con el dedo.** Las fichas son piezas de rompecabezas y se sueltan en el lugar.
-- **Error sin castigo.** No se sacan pokébolas. Hay una frase tranquila («Casi. Probá otra vez.») y, si hace falta, una ayuda (se iluminan la letra o el dibujo, o se cuenta en voz alta).
+- **Error sin castigo.** No se sacan pokébolas. Hay una frase tranquila («Casi. Probá otra vez.») y se puede intentar de nuevo. El error no marca ni dice cuál era la respuesta.
 - **Niveles que se abren.** Cinco aciertos en el nivel actual abren el siguiente. Los anteriores se pueden volver a jugar.
 - **Un premio que se toca.** Cada acierto da una pokébola (y una extra cada 3 aciertos al primer intento). Con 10 se abre una pokébola y aparece un Pokémon.
 - **Matemática chiquita al lado de la lectura.** Sumas con dibujos, primero hasta 5 y después hasta 10, con botones grandes en la pantalla.

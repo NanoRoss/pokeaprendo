@@ -149,7 +149,7 @@
           else {
             firstTry = false;
             setListening(false);
-            PAUi.fail(['Casi. Decí otra vez.', word.say]);
+            PAUi.fail('Casi. Decí otra vez.');
           }
         };
         rec.onerror = (event) => {

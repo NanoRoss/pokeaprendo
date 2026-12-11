@@ -624,7 +624,6 @@ body.is-speaking .lens { animation: lens-talk 0.55s ease-in-out infinite; }
   object-fit: contain;
   touch-action: manipulation;
 }
-.sum-mon.is-count { transform: scale(1.18); filter: drop-shadow(0 0 0 var(--yellow)); }
 .eq-op {
   font-family: "Lilita One", Fredoka, sans-serif;
   font-size: 2.6rem;
@@ -707,7 +706,6 @@ body.is-speaking .lens { animation: lens-talk 0.55s ease-in-out infinite; }
   font-size: 1.6rem;
 }
 .key.is-wide { font-size: 1rem; background: #fff; }
-.key.is-hint { animation: pulse 0.7s ease-in-out 3; background: #fff; }
 
 @keyframes pulse {
   50% { transform: scale(1.08); }
@@ -732,7 +730,6 @@ body.is-speaking .lens { animation: lens-talk 0.55s ease-in-out infinite; }
 .letter-choices.is-syl .choice-letter { font-size: 2.2rem; }
 .choice-letter.is-ok, .choice-pic.is-ok { background: #2f9e44; color: #fff; }
 .choice-letter.is-bad, .choice-pic.is-bad { animation: shake 0.4s linear; }
-.choice-letter.is-hint, .choice-pic.is-hint { box-shadow: 0 0 0 5px #fff, 0 5px 0 rgba(0, 0, 0, 0.28); }
 
 .read-word {
   margin: 8px 0;

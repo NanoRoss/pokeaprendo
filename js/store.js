@@ -52,6 +52,7 @@
       pendingReveal: 0,
       streak: 0,
       hinted: false,
+      trimTo3Done: true,
       activities: activities,
     };
   }
@@ -88,12 +89,23 @@
       state.pendingReveal = Number(data.pendingReveal) || 0;
       state.streak = clamp(data.streak, 0, 99);
       state.hinted = !!data.hinted;
+      state.trimTo3Done = !!data.trimTo3Done;
       Object.keys(LEVELS).forEach((id) => {
         const item = data.activities && data.activities[id];
         if (!item) return;
         state.activities[id].unlocked = clamp(item.unlocked || 1, 1, LEVELS[id]);
         state.activities[id].wins = Array.isArray(item.wins) ? item.wins.map((n) => clamp(n, 0, 999)) : [];
       });
+      // Una sola vez: colecciones viejas se quedan con los 3 primeros, en el orden en que se atraparon.
+      if (!data.trimTo3Done) {
+        state.owned = [...new Set(state.owned)];
+        const trimmed = state.owned.length > 3;
+        if (trimmed) state.owned = state.owned.slice(0, 3);
+        state.lastId = state.owned.length ? state.owned[state.owned.length - 1] : 0;
+        if (trimmed) state.pendingReveal = 0;
+        state.trimTo3Done = true;
+        save();
+      }
     } catch (error) {
       state = blank();
     }

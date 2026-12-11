@@ -37,10 +37,6 @@
     return { counts: counts, ids: ids, answer: answer };
   }
 
-  function wait(ms) {
-    return new Promise((resolve) => window.setTimeout(resolve, ms));
-  }
-
   function mount(host, level) {
     let alive = true;
     let roundToken = 0;
@@ -69,7 +65,6 @@
       const token = ++roundToken;
       const item = problem(level);
       let typed = '';
-      let misses = 0;
       let firstTry = true;
       let busy = false;
       play.dataset.answer = String(item.answer);
@@ -147,21 +142,6 @@
       PAUi.say(intro);
       PAUi.setHelp(() => PAUi.say('Contá las figuras y tocá el número.'));
 
-      async function countAloud() {
-        const imgs = eq.querySelectorAll('.sum-mon');
-        const spoken = ['Contemos juntos.'];
-        for (let n = 1; n <= imgs.length; n += 1) spoken.push(PAUi.countWord(n));
-        PAUi.say(spoken);
-        let n = 0;
-        for (let i = 0; i < imgs.length; i += 1) {
-          if (!alive || token !== roundToken) return;
-          n += 1;
-          imgs[i].classList.add('is-count');
-          await wait(650);
-          imgs[i].classList.remove('is-count');
-        }
-      }
-
       async function submit() {
         if (busy || !alive || token !== roundToken) return;
         if (!typed) {
@@ -187,21 +167,12 @@
           return;
         }
         firstTry = false;
-        misses += 1;
         answer.classList.remove('is-bad');
         void answer.offsetWidth;
         answer.classList.add('is-bad');
         typed = '';
         paint();
-        if (misses >= 2) {
-          window.PAStore.breakStreak();
-          window.PASfx.gentle();
-          busy = true;
-          await countAloud();
-          busy = false;
-        } else {
-          PAUi.fail('Casi. Contá otra vez.');
-        }
+        PAUi.fail('Casi. Contá otra vez.');
       }
 
       const baseUnmount = unmount;

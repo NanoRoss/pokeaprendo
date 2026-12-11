@@ -71,7 +71,6 @@
       const word = pickWord();
       const letters = [...word.word];
       let cursor = 0;
-      let misses = 0;
       let firstTry = true;
       let busy = false;
       play.dataset.word = word.word;
@@ -94,7 +93,6 @@
           } else if (index === cursor) slot.classList.add('is-next');
           slots.appendChild(slot);
         });
-        keys.querySelectorAll('.key').forEach((key) => key.classList.remove('is-hint'));
       }
 
       keys.replaceChildren();
@@ -124,13 +122,6 @@
       firstRound = false;
       PAUi.say(intro);
 
-      function hint() {
-        const nextLetter = letters[cursor];
-        const key = keys.querySelector('[data-key="' + nextLetter + '"]');
-        if (key) key.classList.add('is-hint');
-        PokeSpeech.playLetter(nextLetter);
-      }
-
       async function solve() {
         busy = true;
         const result = await PARewards.grant({
@@ -156,18 +147,10 @@
           return;
         }
         firstTry = false;
-        misses += 1;
         slots.classList.remove('is-shake');
         void slots.offsetWidth;
         slots.classList.add('is-shake');
-        PAStore_break();
-        if (misses >= 2) hint();
-        else PokeSpeech.playLetter(ch);
-      }
-
-      function PAStore_break() {
-        window.PAStore.breakStreak();
-        window.PASfx.gentle();
+        PAUi.fail(PAUi.oops());
       }
     }
 

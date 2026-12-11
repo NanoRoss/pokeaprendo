@@ -60,7 +60,6 @@
       const word = PAUi.pick(bag.length ? bag : poolFor(level));
       recent.push(word.id);
       if (recent.length > 4) recent.shift();
-      let misses = 0;
       let firstTry = true;
       let busy = false;
       next.hidden = true;
@@ -111,17 +110,10 @@
           return;
         }
         firstTry = false;
-        misses += 1;
         btn.classList.remove('is-bad');
         void btn.offsetWidth;
         btn.classList.add('is-bad');
-        if (misses >= 2) {
-          const good = grid.querySelector('[data-id="' + word.id + '"]');
-          if (good) good.classList.add('is-hint');
-          PAUi.fail(['Es esta.', word.say]);
-        } else {
-          PAUi.fail(PAUi.oops());
-        }
+        PAUi.fail(PAUi.oops());
       }
     }
 

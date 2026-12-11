@@ -51,7 +51,6 @@
       recent.push(word.id);
       if (recent.length > 5) recent.shift();
       const built = optionsFor(word, level);
-      let misses = 0;
       let firstTry = true;
       let busy = false;
       play.dataset.word = word.word;
@@ -117,17 +116,10 @@
           return;
         }
         firstTry = false;
-        misses += 1;
         btn.classList.remove('is-bad');
         void btn.offsetWidth;
         btn.classList.add('is-bad');
-        if (misses >= 2) {
-          const good = choices.querySelector('[data-choice="' + built.answer + '"]');
-          if (good) good.classList.add('is-hint');
-          PAUi.fail(['Mirá la que brilla.', spoken()]);
-        } else {
-          PAUi.fail(['Casi. Escuchá otra vez.', spoken()]);
-        }
+        PAUi.fail('Casi. Escuchá otra vez.');
       }
     }
 

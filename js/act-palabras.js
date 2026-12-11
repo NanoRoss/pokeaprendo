@@ -44,7 +44,6 @@
       const token = ++roundToken;
       const bag = PAWords.forLevels([level]);
       const word = PAUi.pick(bag);
-      let misses = 0;
       let firstTry = true;
       let busy = false;
       const slots = [];
@@ -94,8 +93,7 @@
       firstRound = false;
       PAUi.say(intro);
       function help() {
-        if (misses >= 2) PAUi.say(['Escuchá.'].concat(word.syllables.map((part) => part.toLowerCase())));
-        else PAUi.say(word.say);
+        PAUi.say(word.say);
       }
       PAUi.setHelp(help);
       picBtn.onclick = help;
@@ -160,16 +158,12 @@
           solve(placed);
           return;
         }
-        misses += 1;
         firstTry = false;
         busy = true;
         row.classList.remove('is-shake');
         void row.offsetWidth;
         row.classList.add('is-shake');
-        const speech = misses >= 2
-          ? ['Escuchá.'].concat(word.syllables.map((part) => part.toLowerCase()))
-          : PAUi.oops();
-        PAUi.fail(speech);
+        PAUi.fail(PAUi.oops());
         window.setTimeout(() => {
           if (!alive || token !== roundToken) return;
           row.classList.remove('is-shake');
